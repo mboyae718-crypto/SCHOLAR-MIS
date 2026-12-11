@@ -1,0 +1,36 @@
+{% extends "portal/base.html" %}
+{% block content %}
+<div class="portal-layout">
+  <button class="btn btn-portal-primary portal-sidebar-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#portalSidebar" aria-controls="portalSidebar">
+    <i class="bi bi-list"></i> Menu
+  </button>
+  <aside class="portal-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="portalSidebar" aria-labelledby="portalSidebarLabel">
+    <div class="offcanvas-header d-lg-none">
+      <h2 class="offcanvas-title h5" id="portalSidebarLabel">Portal menu</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#portalSidebar" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="portal-sidebar-title">{% if request.resolver_match.url_name == "student-dashboard" %}STUDENT PORTAL{% else %}INSTRUCTOR PORTAL{% endif %}</p>
+      <nav class="portal-sidebar-nav">
+        {% if request.resolver_match.url_name == "student-dashboard" %}
+          <a href="#overview"><i class="bi bi-grid"></i> Overview</a>
+          <a href="#profile"><i class="bi bi-person"></i> My profile</a>
+          <a href="#my-course"><i class="bi bi-journal-bookmark"></i> My course</a>
+          <a href="#fees"><i class="bi bi-wallet2"></i> Fee management</a>
+          <a href="#materials"><i class="bi bi-file-earmark-text"></i> Learning materials</a>
+          <a href="#examinations"><i class="bi bi-calendar-check"></i> Examinations</a>
+        {% else %}
+          <a href="#teaching"><i class="bi bi-journal-bookmark"></i> Assigned units</a>
+          <a href="#applications"><i class="bi bi-person-check"></i> Course applications</a>
+          <a href="#material-management"><i class="bi bi-file-earmark-arrow-up"></i> Learning materials</a>
+          <a href="#examination-management"><i class="bi bi-calendar-check"></i> Examinations and results</a>
+          <a href="#student-list"><i class="bi bi-people"></i> Students</a>
+        {% endif %}
+      </nav>
+    </div>
+  </aside>
+  <section class="portal-dashboard-content">
+    {% block dashboard_content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "portal/dashboard_base.html" %}
+{% block title %}Student Dashboard | SCHOLAR-MIS{% endblock %}
+{% block dashboard_content %}
+<section id="overview" class="portal-section">
+  <div class="portal-page-heading">
+    <div>
+      <p class="portal-eyebrow">STUDENT PORTAL</p>
+      <h1>Welcome, {{ student.user.first_name|default:student.registration_number }}</h1>
+      <p class="text-muted mb-0">Your academic information, fees, learning materials, and examinations.</p>
+    </div>
+    <span class="portal-status"><i class="bi bi-shield-check"></i> Approved student</span>
+  </div>
+
+  <div class="row g-3 mt-2">
+    <div class="col-md-4">
+      <div class="portal-stat-card"><span>Current course</span>
+        <strong>{{ current_enrollment.course.name|default:"Not assigned" }}</strong>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="portal-stat-card"><span>Outstanding balance</span>
+        <strong>{% if outstanding_balance != None %}KSh {{ outstanding_balance|floatformat:2 }}{% else %}Not configured{% endif %}</strong>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="portal-stat-card"><span>Fee status</span><strong>{{ payment_status }}</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">ACCOUNT</p><h2>Student profile</h2></div></div>
+  <div class="row g-4 align-items-center">
+    <div class="col-auto">
+      {% if student.profile_photo %}
+        <img class="portal-profile-photo" src="{% url 'student-profile-photo' %}" alt="Your profile photo">
+      {% else %}
+        <div class="portal-profile-placeholder" aria-hidden="true"><i class="bi bi-person-fill"></i></div>
+      {% endif %}
+    </div>
+    <div class="col">
+      <h3 class="h5">{{ student.user.get_full_name|default:student.registration_number }}</h3>
+      <div class="row g-2">
+        <div class="col-md-6"><span class="portal-detail-label">Registration number</span><div>{{ student.registration_number }}</div></div>
+        <div class="col-md-6"><span class="portal-detail-label">Email</span><div>{{ student.user.email }}</div></div>
+        <div class="col-md-6"><span class="portal-detail-label">Phone</span><div>{{ student.phone|default:"Not provided" }}</div></div>
+        <div class="col-md-6"><span class="portal-detail-label">Department</span><div>{% if student.department %}{{ student.department }}{% elif current_enrollment %}{{ current_enrollment.course.department|default:"Not assigned" }}{% else %}Not assigned{% endif %}</div></div>
+        <div class="col-md-6"><span class="portal-detail-label">Academic year</span><div>{{ current_enrollment.academic_year|default:"Not assigned" }}</div></div>
+        <div class="col-md-6"><span class="portal-detail-label">Current semester</span><div>{{ current_unit_enrollment.semester|default:"Not assigned" }}</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="my-course" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">ACADEMICS</p><h2>My course and units</h2></div></div>
+  {% if enrollments %}
+    <div class="table-responsive">
+      <table class="table portal-table align-middle">
+        <thead><tr><th>Course</th><th>Code</th><th>Department</th><th>Duration</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for enrollment in enrollments %}
+            <tr>
+              <td><strong>{{ enrollment.course.name }}</strong><br><span class="text-muted">{{ enrollment.course.description }}</span></td>
+              <td>{{ enrollment.course.code }}</td>
+              <td>{{ enrollment.course.department|default:"Not assigned" }}</td>
+              <td>{{ enrollment.course.duration|default:"Not configured" }}</td>
+              <td><span class="badge text-bg-success">{{ enrollment.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="h5 mt-4">Registered units</h3>
+    {% if unit_enrollments %}
+      <div class="table-responsive">
+        <table class="table portal-table align-middle">
+          <thead><tr><th>Unit code</th><th>Unit / subject</th><th>Course</th><th>Semester</th><th>Academic year</th></tr></thead>
+          <tbody>{% for unit_enrollment in unit_enrollments %}
+            <tr>
+              <td>{{ unit_enrollment.unit.code }}</td><td>{{ unit_enrollment.unit.name }}</td>
+              <td>{{ unit_enrollment.unit.course.name }}</td><td>{{ unit_enrollment.semester.name }}</td>
+              <td>{{ unit_enrollment.semester.academic_year.name }}</td>
+            </tr>
+          {% endfor %}</tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No units have been assigned to your account yet.</p>
+    {% endif %}
+  {% else %}
+    <p class="text-muted mb-0">No active course enrollment is assigned to your account yet.</p>
+  {% endif %}
+</section>
+
+<section id="fees" class="portal-section portal-card">
+  <div class="portal-section-heading">
+    <div><p class="portal-eyebrow">FINANCE</p><h2>Fee management</h2></div>
+    <a class="btn btn-outline-success" href="{% url 'student-fee-statement' %}"><i class="bi bi-download"></i> Download fee statement</a>
+  </div>
+  {% if fee_structure %}
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><div class="portal-stat-card"><span>Total required fees</span><strong>KSh {{ required_fee|floatformat:2 }}</strong></div></div>
+      <div class="col-md-4"><div class="portal-stat-card"><span>Verified amount paid</span><strong>KSh {{ amount_paid|floatformat:2 }}</strong></div></div>
+      <div class="col-md-4"><div class="portal-stat-card"><span>Outstanding balance</span><strong>KSh {{ outstanding_balance|floatformat:2 }}</strong></div></div>
+    </div>
+    <p><strong>Payment status:</strong> {{ payment_status }}{% if fee_structure.due_date %} <span class="text-muted">· Due {{ fee_structure.due_date }}</span>{% endif %}</p>
+    <h3 class="h5 mt-4">Verified payment history</h3>
+    {% if payments %}
+      <div class="table-responsive"><table class="table portal-table">
+        <thead><tr><th>Date</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>{% for payment in payments %}
+          <tr><td>{{ payment.paid_on }}</td><td>{{ payment.reference|default:"—" }}</td><td>KSh {{ payment.amount|floatformat:2 }}</td><td><span class="badge text-bg-success">Verified</span></td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+    {% else %}
+      <p class="text-muted mb-0">No verified payments are recorded.</p>
+    {% endif %}
+  {% else %}
+    <p class="text-muted mb-0">Your fee structure has not been configured by the administration office. No payment totals are being assumed.</p>
+  {% endif %}
+</section>
+
+<section id="materials" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">LEARNING</p><h2>Learning materials</h2></div></div>
+  {% if materials %}
+    <div class="table-responsive"><table class="table portal-table">
+      <thead><tr><th>Material</th><th>Unit</th><th>Semester / year</th><th>Instructor</th><th></th></tr></thead>
+      <tbody>{% for material in materials %}
+        <tr>
+          <td><strong>{{ material.title }}</strong><br><span class="text-muted">{{ material.description }}</span></td>
+          <td>{{ material.unit.code }} — {{ material.unit.name }}</td>
+          <td>{{ material.semester.name }} / {{ material.semester.academic_year.name }}</td>
+          <td>{{ material.instructor.user.get_full_name|default:material.instructor.staff_number }}</td>
+          <td><a class="btn btn-sm btn-outline-success" href="{% url 'student-material-download' material.id %}"><i class="bi bi-download"></i> Download</a></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% else %}
+    <p class="text-muted mb-0">No published materials are available for your registered units.</p>
+  {% endif %}
+</section>
+
+<section id="examinations" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">ASSESSMENT</p><h2>Examinations and results</h2></div></div>
+  <h3 class="h5">Announcements</h3>
+  {% if examinations %}
+    {% for examination in examinations %}
+      <article class="portal-notice"><h4>{{ examination.title }}</h4><p class="text-muted">{{ examination.course.name }} · {{ examination.semester }}</p><p>{{ examination.announcement }}</p>{% if examination.instructions %}<p><strong>Instructions:</strong> {{ examination.instructions }}</p>{% endif %}</article>
+    {% endfor %}
+  {% else %}<p class="text-muted">There are no published examination announcements for your courses.</p>{% endif %}
+
+  <h3 class="h5 mt-4">Examination timetable</h3>
+  {% if timetables %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Exam</th><th>Unit</th><th>Date and time</th><th>Location</th><th>Instructions</th></tr></thead>
+      <tbody>{% for entry in timetables %}<tr><td>{{ entry.title }}</td><td>{{ entry.unit.code }} — {{ entry.unit.name }}</td><td>{{ entry.starts_at }}</td><td>{{ entry.location|default:"To be announced" }}</td><td>{{ entry.instructions|default:"—" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted">No published examination timetable is available for your units.</p>{% endif %}
+
+  <h3 class="h5 mt-4">Published results</h3>
+  {% if results %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Unit</th><th>Semester</th><th>Assessment</th><th>Marks</th><th>Percentage</th><th>Remarks</th></tr></thead>
+      <tbody>{% for result in results %}<tr><td>{{ result.unit.code }} — {{ result.unit.name }}</td><td>{{ result.semester }}</td><td>{{ result.get_assessment_type_display }}</td><td>{{ result.marks }} / {{ result.total_marks }}</td><td>{{ result.percentage }}%</td><td>{{ result.remarks|default:"—" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted mb-0">No results have been published to your account.</p>{% endif %}
+</section>
+{% endblock %}

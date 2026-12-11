@@ -1,0 +1,204 @@
+{% extends "portal/dashboard_base.html" %}
+{% block title %}Instructor Dashboard | SCHOLAR-MIS{% endblock %}
+{% block dashboard_content %}
+<section id="teaching" class="portal-section">
+  <div class="portal-page-heading">
+    <div><p class="portal-eyebrow">INSTRUCTOR PORTAL</p><h1>Welcome, {{ instructor.user.get_full_name|default:instructor.staff_number }}</h1><p class="text-muted mb-0">Manage teaching resources and assessments for your assigned units.</p></div>
+    <span class="portal-status">{{ instructor.staff_number }}{% if instructor.department %} · {{ instructor.department }}{% endif %}</span>
+  </div>
+</section>
+
+<section class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">TEACHING</p><h2>Assigned units</h2></div></div>
+  {% if units %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Unit code</th><th>Unit</th><th>Course</th><th>Semester number</th></tr></thead>
+      <tbody>{% for unit in units %}<tr><td>{{ unit.code }}</td><td>{{ unit.name }}</td><td>{{ unit.course.name }}</td><td>{{ unit.semester_number }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted mb-0">No units have been assigned to your instructor account.</p>{% endif %}
+</section>
+
+<section id="applications" class="portal-section portal-card">
+  <div class="portal-section-heading">
+    <div><p class="portal-eyebrow">ADMISSIONS</p><h2>Course applications</h2>
+      <p class="text-muted mb-0">Review applications for courses in your assigned units.</p>
+    </div>
+  </div>
+  {% if pending_applications %}
+    <div class="table-responsive">
+      <table class="table portal-table align-middle">
+        <thead><tr><th>Applicant</th><th>Email</th><th>Course</th><th>Submitted</th><th>Review</th></tr></thead>
+        <tbody>
+          {% for application in pending_applications %}
+            <tr>
+              <td>{{ application.student_name }}</td>
+              <td>{{ application.email }}</td>
+              <td>{{ application.course.name }}</td>
+              <td>{{ application.submitted_at|date:"M j, Y" }}</td>
+              <td class="text-nowrap">
+                <form method="post" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="application_approve">
+                  <input type="hidden" name="application_id" value="{{ application.id }}">
+                  <button class="btn btn-sm btn-portal-primary" type="submit">Approve and email login</button>
+                </form>
+                <form method="post" class="d-inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="application_reject">
+                  <input type="hidden" name="application_id" value="{{ application.id }}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted mb-0">There are no pending applications for your assigned courses.</p>
+  {% endif %}
+</section>
+
+<section id="material-management" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">TEACHING RESOURCES</p><h2>Learning material management</h2><p class="text-muted mb-0">Upload PDF, Word, or PowerPoint resources for assigned units.</p></div></div>
+  <form method="post" enctype="multipart/form-data" class="portal-form">
+    {% csrf_token %}<input type="hidden" name="action" value="material">
+    {% if forms.material.non_field_errors %}<div class="alert alert-danger">{{ forms.material.non_field_errors }}</div>{% endif %}
+    <div class="row g-3">
+      {% for field in forms.material %}
+        <div class="col-md-6">
+          {% if field.name == "published" %}
+            <div class="form-check mt-4">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">Publish material to enrolled students</label></div>
+          {% else %}
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          {% endif %}
+          {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          {% if field.name == "file" %}<div class="form-text">Maximum file size: 20 MB.</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <button class="btn btn-portal-primary mt-3" type="submit">Upload material</button>
+  </form>
+
+  <h3 class="h5 mt-5">Your uploaded materials</h3>
+  {% if materials %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Title</th><th>Unit</th><th>Semester</th><th>Status</th><th>File</th></tr></thead>
+      <tbody>{% for material in materials %}<tr><td>{{ material.title }}</td><td>{{ material.unit.code }} — {{ material.unit.name }}</td><td>{{ material.semester }}</td><td>{% if material.published %}<span class="badge text-bg-success">Published</span>{% else %}<span class="badge text-bg-secondary">Draft</span>{% endif %}</td><td><a href="{% url 'instructor-material-download' material.id %}">Download</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted">You have not uploaded any materials.</p>{% endif %}
+</section>
+
+<section id="examination-management" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">ASSESSMENT</p><h2>Examinations and results</h2></div></div>
+  <ul class="nav nav-tabs portal-tabs" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#timetable-form" type="button" role="tab">Timetable</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#announcement-form" type="button" role="tab">Announcement</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#result-form" type="button" role="tab">Enter results</button></li>
+  </ul>
+  <div class="tab-content pt-4">
+    <div class="tab-pane fade show active" id="timetable-form" role="tabpanel">
+      <h3 class="h5">Post an examination timetable</h3>
+      <form method="post" class="portal-form">{% csrf_token %}<input type="hidden" name="action" value="timetable">
+        {% if forms.timetable.non_field_errors %}<div class="alert alert-danger">{{ forms.timetable.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">{% for field in forms.timetable %}<div class="col-md-6">
+          {% if field.name == "published" %}<div class="form-check mt-4">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">Publish timetable to students</label></div>
+          {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+          {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>{% endfor %}</div>
+        <button class="btn btn-portal-primary mt-3" type="submit">Save timetable</button>
+      </form>
+    </div>
+    <div class="tab-pane fade" id="announcement-form" role="tabpanel">
+      <h3 class="h5">Post an examination announcement</h3>
+      <form method="post" class="portal-form">{% csrf_token %}<input type="hidden" name="action" value="announcement">
+        {% if forms.announcement.non_field_errors %}<div class="alert alert-danger">{{ forms.announcement.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">{% for field in forms.announcement %}<div class="col-md-6">
+          {% if field.name == "published" %}<div class="form-check mt-4">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">Publish announcement to students</label></div>
+          {% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+          {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>{% endfor %}</div>
+        <button class="btn btn-portal-primary mt-3" type="submit">Save announcement</button>
+      </form>
+    </div>
+    <div class="tab-pane fade" id="result-form" role="tabpanel">
+      <h3 class="h5">Enter a CAT or final result</h3>
+      <p class="text-muted">Results are private until an authorized administrator publishes them.</p>
+      <form method="post" class="portal-form">{% csrf_token %}<input type="hidden" name="action" value="result">
+        {% if forms.result.non_field_errors %}<div class="alert alert-danger">{{ forms.result.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">{% for field in forms.result %}<div class="col-md-6">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>{% endfor %}</div>
+        {% if perms.myapp.publish_examinationresult %}
+          <div class="form-check mt-3"><input class="form-check-input" type="checkbox" name="publish_result" id="publish_result"><label class="form-check-label" for="publish_result">Publish this result now</label></div>
+        {% endif %}
+        <button class="btn btn-portal-primary mt-3" type="submit">Save result</button>
+      </form>
+    </div>
+  </div>
+
+  <h3 class="h5 mt-5">Recent results you entered</h3>
+  {% if result_edit_rows %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Student</th><th>Unit</th><th>Assessment</th><th>Marks</th><th>Publication</th><th>Actions</th></tr></thead>
+      <tbody>{% for row in result_edit_rows %}{% with result=row.result result_form=row.form %}<tr>
+        <td>{{ result.student.registration_number }}</td><td>{{ result.unit.code }}</td>
+        <td>{{ result.get_assessment_type_display }}</td><td>{{ result.marks }} / {{ result.total_marks }}</td>
+        <td>{% if result.published %}Published{% else %}Unpublished{% endif %}</td>
+        <td>
+          <details>
+            <summary>Edit result</summary>
+            <form method="post" class="portal-form mt-3">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="result_edit">
+              <input type="hidden" name="result_id" value="{{ result.id }}">
+              {% for field in result_form %}
+                <div class="mb-2">
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+              {% endfor %}
+              {% if perms.myapp.publish_examinationresult %}
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" name="publish_result" id="publish_result_{{ result.id }}" {% if result.published %}checked{% endif %}>
+                  <label class="form-check-label" for="publish_result_{{ result.id }}">Publish result to student</label>
+                </div>
+              {% endif %}
+              <button class="btn btn-sm btn-portal-primary" type="submit">Save result</button>
+            </form>
+          </details>
+        </td>
+      </tr>{% endwith %}{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted">No results have been entered.</p>{% endif %}
+</section>
+
+<section id="student-list" class="portal-section portal-card">
+  <div class="portal-section-heading"><div><p class="portal-eyebrow">YOUR CLASSES</p><h2>Students in your assigned units</h2></div></div>
+  {% if student_edit_rows %}
+    <div class="table-responsive"><table class="table portal-table"><thead><tr><th>Registration number</th><th>Student name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead>
+      <tbody>{% for row in student_edit_rows %}{% with student=row.student student_form=row.form %}<tr>
+        <td>{{ student.registration_number }}</td><td>{{ student.user.get_full_name }}</td>
+        <td>{{ student.user.email }}</td><td>{{ student.department|default:"—" }}</td>
+        <td>
+          <details>
+            <summary>Edit student</summary>
+            <form method="post" class="portal-form mt-3">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="student_profile">
+              <input type="hidden" name="student_id" value="{{ student.id }}">
+              {% for field in student_form %}
+                <div class="mb-2">
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+              {% endfor %}
+              <button class="btn btn-sm btn-portal-primary" type="submit">Save student details</button>
+            </form>
+          </details>
+        </td>
+      </tr>{% endwith %}{% endfor %}</tbody>
+    </table></div>
+  {% else %}<p class="text-muted mb-0">No students are enrolled in your assigned units.</p>{% endif %}
+</section>
+{% endblock %}

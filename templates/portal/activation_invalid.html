@@ -1,0 +1,12 @@
+{% extends "portal/base.html" %}
+{% block title %}Activation Link Invalid | SCHOLAR-MIS{% endblock %}
+{% block content %}
+<div class="container portal-auth-container">
+  <div class="portal-auth-card text-center">
+    <div class="portal-auth-icon"><i class="bi bi-exclamation-circle"></i></div>
+    <h1>Activation link unavailable</h1>
+    <p>This link is invalid, expired, or the account has already been activated. Sign in or contact the academic office for help.</p>
+    <a class="btn btn-portal-primary" href="{% url 'student-login' %}">Go to Student Portal</a>
+  </div>
+</div>
+{% endblock %}

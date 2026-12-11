@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Course Details - SCHOLAR-MIS</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  {% load static %}
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/Scholar .png' %}" rel="icon">
+  <link href="{% static 'assets/img/Scholar .png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: SCHOLAR-MIS
+
+  * Updated: Nov 20 2026 with Bootstrap v5.3.9
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="course-details-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="{% url 'index' %}" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="{% static 'assets/img/logo.webp' %}" alt=""> -->
+        <h1 class="sitename">SCHOLAR-MIS</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'index' %}">Home<br></a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'courses' %}">Courses</a></li>
+          <li class="dropdown">
+            <a href="{% url 'events' %}"><span>Events</span><i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="{% url 'events' %}">Upcoming events</a></li>
+              <li><a href="{% url 'events' %}?show_portal_login_help=1">Student Portal login help</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'student-login' %}">Student Portal</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="{% url 'courses' %}">Get Started</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>Course Details</h1>
+              <p class="mb-0">Explore the course objectives, learning resources, timetable, and requirements before you enroll.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Course Details</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Course Details Section -->
+    <section id="course-details" class="course-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-8">
+
+            <!-- Course Header -->
+            <div class="course-header" data-aos="fade-up" data-aos-delay="200">
+              <div class="course-image">
+                <img src="{% static 'assets/img/course/course-details-1.webp' %}" alt="Course Image" class="img-fluid">
+              </div>
+              <div class="course-meta">
+                <div class="instructor">
+                  <img src="{% static 'assets/ceo1.png' %}" alt="Instructor" class="instructor-avatar">
+                  <div class="instructor-info">
+                    <h6>Dr. Sarah Njeri</h6>
+                    <span>Computer Science Lecturer</span>
+                  </div>
+                </div>
+                <div class="course-stats">
+                  <div class="stat-item">
+                    <i class="bi bi-people"></i>
+                    <span>2,847 students</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-clock"></i>
+                    <span>40 hours</span>
+                  </div>
+                  <div class="stat-item">
+                    <i class="bi bi-calendar"></i>
+                    <span>16 weeks</span>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Course Header -->
+
+            <!-- Course Content -->
+            <div class="course-content" data-aos="fade-up" data-aos-delay="300">
+              <h2>Advanced Web Development Fundamentals</h2>
+
+              <div class="course-description">
+                <p>This course introduces practical web development skills used to build clear, responsive, and accessible websites.</p>
+
+                <p>Students complete guided projects that demonstrate modern development techniques and strengthen their professional portfolios.</p>
+              </div>
+
+              <div class="what-you-learn">
+                <h3>What You'll Learn</h3>
+                <div class="row">
+                  <div class="col-md-6">
+                    <ul class="learn-list">
+                      <li><i class="bi bi-check-circle"></i>Modern JavaScript fundamentals and ES6+ features</li>
+                      <li><i class="bi bi-check-circle"></i>React.js component-based development</li>
+                      <li><i class="bi bi-check-circle"></i>Node.js backend development essentials</li>
+                      <li><i class="bi bi-check-circle"></i>Database design and MongoDB integration</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <ul class="learn-list">
+                      <li><i class="bi bi-check-circle"></i>RESTful API development and testing</li>
+                      <li><i class="bi bi-check-circle"></i>Authentication and security best practices</li>
+                      <li><i class="bi bi-check-circle"></i>Deployment strategies and DevOps basics</li>
+                      <li><i class="bi bi-check-circle"></i>Version control with Git and collaboration</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- End Course Content -->
+
+            <!-- Course Curriculum -->
+            <div class="course-curriculum" data-aos="fade-up" data-aos-delay="400">
+              <h3>Course Curriculum</h3>
+
+              <div class="curriculum-section">
+                <div class="section-header">
+                  <h4>Module 1: Introduction to Modern Web Development</h4>
+                  <span class="lessons-count">6 lessons Ã¢â‚¬Â¢ 3 hours</span>
+                </div>
+                <div class="lessons">
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>Setting up the Development Environment</span>
+                    </div>
+                    <span class="lesson-duration">18 min</span>
+                  </div>
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>JavaScript Fundamentals Review</span>
+                    </div>
+                    <span class="lesson-duration">25 min</span>
+                  </div>
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-file-text"></i>
+                      <span>Understanding Modern Development Tools</span>
+                    </div>
+                    <span class="lesson-duration">32 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="curriculum-section">
+                <div class="section-header">
+                  <h4>Module 2: React.js Fundamentals</h4>
+                  <span class="lessons-count">8 lessons Ã¢â‚¬Â¢ 5 hours</span>
+                </div>
+                <div class="lessons">
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>Component Architecture and JSX</span>
+                    </div>
+                    <span class="lesson-duration">28 min</span>
+                  </div>
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>State Management and Props</span>
+                    </div>
+                    <span class="lesson-duration">35 min</span>
+                  </div>
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-file-text"></i>
+                      <span>Handling Events and Forms</span>
+                    </div>
+                    <span class="lesson-duration">42 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="curriculum-section">
+                <div class="section-header">
+                  <h4>Module 3: Backend Development with Node.js</h4>
+                  <span class="lessons-count">10 lessons Ã¢â‚¬Â¢ 6 hours</span>
+                </div>
+                <div class="lessons">
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>Setting up Express.js Server</span>
+                    </div>
+                    <span class="lesson-duration">22 min</span>
+                  </div>
+                  <div class="lesson-item">
+                    <div class="lesson-info">
+                      <i class="bi bi-play-circle"></i>
+                      <span>Creating RESTful APIs</span>
+                    </div>
+                    <span class="lesson-duration">45 min</span>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- End Course Curriculum -->
+
+          </div>
+
+          <div class="col-lg-4">
+
+            <!-- Course Sidebar -->
+            <div class="course-sidebar" data-aos="fade-up" data-aos-delay="200">
+
+              <!-- Pricing Card -->
+              <div class="pricing-card">
+                <div class="price">
+                  <span class="currency">$</span>
+                  <span class="amount">199</span>
+                  <span class="period">/course</span>
+                </div>
+                <div class="original-price">$299</div>
+
+                <div class="course-features">
+                  <div class="feature">
+                    <i class="bi bi-clock"></i>
+                    <span>40 hours of content</span>
+                  </div>
+                  <div class="feature">
+                    <i class="bi bi-trophy"></i>
+                    <span>Certificate of completion</span>
+                  </div>
+                  <div class="feature">
+                    <i class="bi bi-phone"></i>
+                    <span>Mobile and desktop access</span>
+                  </div>
+                  <div class="feature">
+                    <i class="bi bi-infinity"></i>
+                    <span>Lifetime access</span>
+                  </div>
+                </div>
+
+                <button class="btn-enroll">Enroll Now</button>
+                <button class="btn-preview">Preview Course</button>
+              </div><!-- End Pricing Card -->
+
+              <!-- Course Info -->
+              <div class="course-info-card">
+                <h4>Course Information</h4>
+                <div class="info-item">
+                  <span class="label">Level:</span>
+                  <span class="value">Intermediate</span>
+                </div>
+                <div class="info-item">
+                  <span class="label">Students:</span>
+                  <span class="value">2,847 enrolled</span>
+                </div>
+                <div class="info-item">
+                  <span class="label">Language:</span>
+                  <span class="value">English</span>
+                </div>
+                <div class="info-item">
+                  <span class="label">Prerequisites:</span>
+                  <span class="value">Basic HTML &amp; CSS</span>
+                </div>
+                <div class="info-item">
+                  <span class="label">Last Updated:</span>
+                  <span class="value">November 2024</span>
+                </div>
+              </div><!-- End Course Info -->
+
+              <!-- Tags -->
+              <div class="course-tags">
+                <h4>Tags</h4>
+                <div class="tags-list">
+                  <span class="tag">Web Development</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">React</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Full Stack</span>
+                  <span class="tag">Programming</span>
+                </div>
+              </div><!-- End Tags -->
+
+            </div><!-- End Course Sidebar -->
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Course Details Section -->
+
+    <!-- Tabs Section -->
+    <section id="tabs" class="tabs section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-3">
+            <ul class="nav nav-tabs flex-column">
+              <li class="nav-item">
+                <a class="nav-link active show" data-bs-toggle="tab" href="#tab-1">Getting Started</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-2">Core Skills</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-3">Building Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-4">Testing and Quality</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-5">Final Submission</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-9 mt-4 mt-lg-0">
+            <div class="tab-content">
+              <div class="tab-pane active show" id="tab-1">
+                <div class="row">
+                  <div class="col-lg-8 details order-2 order-lg-1">
+                    <h3>Prepare Your Development Environment</h3>
+                    <p class="fst-italic">Set up the tools and accounts needed for the course.</p>
+                    <p>Learn to organize project files, use a code editor, and create a repeatable workflow for web development tasks.</p>
+                  </div>
+                  <div class="col-lg-4 text-center order-1 order-lg-2">
+                    <img src="{% static 'assets/img/illustration/illustration-13.webp' %}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane" id="tab-2">
+                <div class="row">
+                  <div class="col-lg-8 details order-2 order-lg-1">
+                    <h3>Build Strong Foundations</h3>
+                    <p class="fst-italic">Use core web technologies correctly and consistently.</p>
+                    <p>Practice semantic HTML, flexible CSS layouts, and JavaScript features that make interfaces clear and interactive.</p>
+                  </div>
+                  <div class="col-lg-4 text-center order-1 order-lg-2">
+                    <img src="{% static 'assets/img/illustration/illustration-11.webp' %}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane" id="tab-3">
+                <div class="row">
+                  <div class="col-lg-8 details order-2 order-lg-1">
+                    <h3>Create Complete Projects</h3>
+                    <p class="fst-italic">Apply the course skills to a real-world website.</p>
+                    <p>Plan the project structure, implement responsive components, and connect the interface to application data.</p>
+                  </div>
+                  <div class="col-lg-4 text-center order-1 order-lg-2">
+                    <img src="{% static 'assets/img/illustration/illustration-14.webp' %}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane" id="tab-4">
+                <div class="row">
+                  <div class="col-lg-8 details order-2 order-lg-1">
+                    <h3>Test and Improve Your Work</h3>
+                    <p class="fst-italic">Check functionality, accessibility, and performance.</p>
+                    <p>Use browser tools and structured tests to identify issues, improve the user experience, and document fixes.</p>
+                  </div>
+                  <div class="col-lg-4 text-center order-1 order-lg-2">
+                    <img src="{% static 'assets/img/illustration/illustration-12.webp' %}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane" id="tab-5">
+                <div class="row">
+                  <div class="col-lg-8 details order-2 order-lg-1">
+                    <h3>Prepare the Final Submission</h3>
+                    <p class="fst-italic">Present a complete and well-organized project.</p>
+                    <p>Review requirements, publish the final website, and prepare a short explanation of your design and implementation choices.</p>
+                  </div>
+                  <div class="col-lg-4 text-center order-1 order-lg-2">
+                    <img src="{% static 'assets/img/illustration/illustration-10.webp' %}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Tabs Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+            <span class="sitename">SCHOLAR-MIS</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Academic Services Office</p>
+            <p>Kenya</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+254718657149</span></p>
+            <p><strong>Email:</strong> <span>support@scholar-mis.ac.ke</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Product Management</a></li>
+            <li><a href="#">Marketing</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>Ã‚Â© <span>Copyright</span> <strong class="px-1 sitename">SCHOLAR-MIS</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> & <a href="https://foliopage.com">FolioPage</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>
